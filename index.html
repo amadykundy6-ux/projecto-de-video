@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TubeStream Pro — Janela Única</title>
+    <!-- Folha de estilos externa -->
+    <link rel="stylesheet" href="video.css">
+</head>
+<body>
+
+    <main class="video-app-container">
+        <header class="app-header">
+            <div>
+                <h1>TubeStream Pro</h1>
+                <p>Reprodutor de Vídeo em Janela Única</p>
+            </div>
+            <span id="api-badge" class="badge">Modo Link / API</span>
+        </header>
+
+        <!-- Campo opcional para chave da YouTube Data API v3 (permite busca interna de vídeos) -->
+        <section class="api-bar">
+            <input 
+                type="password" 
+                id="api-key-input" 
+                placeholder="Chave YouTube Data API v3 (opcional para busca interna)..."
+                autocomplete="off"
+            >
+            <button id="btn-save-key" class="btn-ghost" type="button">Guardar Chave</button>
+        </section>
+
+        <!-- Barra de busca por palavra-chave ou link/ID do YouTube -->
+        <section class="search-box">
+            <input 
+                type="text" 
+                id="search-input" 
+                placeholder="Digite o nome do vídeo ou cole um link do YouTube..."
+                autocomplete="off"
+            >
+            <button id="btn-search" class="btn-action" type="button">
+                🔍 Buscar / Reproduzir
+            </button>
+        </section>
+
+        <!-- Mensagens de estado e diagnóstico -->
+        <div id="feedback-box" class="feedback-box" hidden></div>
+
+        <!-- Janela única de reprodução de vídeo (16:9) -->
+        <section class="video-wrapper">
+            <div id="placeholder-screen" class="placeholder">
+                <span>🎬</span>
+                <p>Nenhum vídeo carregado. Pesquise um título ou cole um link do YouTube acima.</p>
+            </div>
+
+            <!-- Iframe único: ao trocar o src, interrompe automaticamente o vídeo anterior -->
+            <iframe 
+                id="youtube-frame" 
+                src="" 
+                title="YouTube video player" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen
+                hidden>
+            </iframe>
+        </section>
+
+        <!-- Resultados da busca (quando usada a API do YouTube) -->
+        <section id="results-section" class="results-section" hidden>
+            <h2>Resultados da Busca</h2>
+            <ul id="results-list" class="results-list"></ul>
+        </section>
+
+        <!-- Barra inferior de controlo -->
+        <footer class="player-footer">
+            <span id="video-status">Modo de janela única activo</span>
+            <button id="btn-stop" class="btn-secondary" type="button" disabled>⏹ Parar Vídeo</button>
+        </footer>
+    </main>
+
+    <!-- Script principal -->
+    <script src="video.js"></script>
+</body>
+</html>
